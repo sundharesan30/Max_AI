@@ -1,0 +1,33 @@
+{
+  "name": "mymate-ai-workspace",
+  "version": "1.0.0",
+  "description": "MAX desktop and authenticated backend monorepo",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "desktop",
+    "server"
+  ],
+  "scripts": {
+    "predev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/reset-mymate-dev.ps1",
+    "dev": "concurrently -k \"npm run dev:server\" \"npm run dev:desktop\"",
+    "dev:desktop": "npm --workspace desktop run dev",
+    "dev:server": "npm --workspace server run dev",
+    "build": "npm --workspace desktop run build",
+    "package:win": "npm --workspace desktop run package:win",
+    "start:server": "npm --workspace server start",
+    "test": "npm --workspace server test && npm --workspace desktop test",
+    "prisma:generate": "npm --workspace server run prisma:generate",
+    "prisma:migrate": "npm --workspace server run prisma:migrate",
+    "prisma:deploy": "npm --workspace server run prisma:deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "prisma@6.19.3": true
+  }
+}

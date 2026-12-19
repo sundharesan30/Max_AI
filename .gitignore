@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build and packaged output
+dist/
+desktop/dist/
+desktop/release/
+desktop/release-ai-check/
+server/src/generated/
+
+# Runtime data and test output
+server/storage/
+server/private/voice-samples/
+coverage/
+server/coverage/
+desktop/coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local environment files. Keep example templates in the repository.
+.env
+.env.*
+!.env.example
+!desktop/.env.example
+!server/.env.example
+
+# Local databases and credentials
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated pet exploration runs; keep curated packages and references.
+artifacts/hatch-pet/runs/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

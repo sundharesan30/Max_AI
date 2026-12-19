@@ -1,0 +1,10 @@
+-- AlterTable (additive, idempotent)
+ALTER TABLE "UserPreference"
+  ADD COLUMN IF NOT EXISTS "manualLocation" VARCHAR(120),
+  ADD COLUMN IF NOT EXISTS "locationPermission" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS "minimizeToTray" BOOLEAN NOT NULL DEFAULT true,
+  ADD COLUMN IF NOT EXISTS "launchOnStartup" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS "globalShortcut" VARCHAR(40) NOT NULL DEFAULT 'Alt+Space',
+  ADD COLUMN IF NOT EXISTS "wakeWordEnabled" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS "seasonalEffectsEnabled" BOOLEAN NOT NULL DEFAULT true,
+  ADD COLUMN IF NOT EXISTS "seasonRegion" VARCHAR(20) NOT NULL DEFAULT 'india';

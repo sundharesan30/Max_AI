@@ -1,0 +1,111 @@
+/*
+ * MyMate AI — Minimal Neutral Appearance + Automatic Seasonal Atmosphere
+ * Default: Dark neutral. Optional Light mode. Seasonal overlays are strictly non-intrusive.
+ */
+
+:root[data-theme='dark'],
+:root[data-theme='dark'][data-theme-preset='neural-dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'],
+:root[data-theme='light'][data-theme-preset='neural-dark'] {
+  color-scheme: light;
+}
+
+/* ── Subtle Seasonal Atmosphere Layer ───────────────────────────────── */
+.mymate-season-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.mymate-season-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mymate-season-layer.season-winter .mymate-season-glow {
+  background: radial-gradient(900px 360px at 55% -10%, rgba(255, 255, 255, 0.032), transparent 72%);
+}
+
+.mymate-season-layer.season-summer .mymate-season-glow {
+  background: radial-gradient(860px 340px at 78% -12%, rgba(229, 9, 20, 0.04), transparent 70%);
+}
+
+.mymate-season-layer.season-rainy .mymate-season-glow {
+  background: radial-gradient(920px 380px at 50% -10%, rgba(212, 212, 216, 0.035), transparent 74%);
+}
+
+.mymate-season-layer.season-spring .mymate-season-glow {
+  background: radial-gradient(880px 340px at 45% -12%, rgba(228, 228, 231, 0.03), transparent 72%);
+}
+
+:root[data-theme='light'] .mymate-season-layer.season-winter .mymate-season-glow {
+  background: radial-gradient(900px 360px at 55% -10%, rgba(0, 0, 0, 0.025), transparent 72%);
+}
+
+.mymate-season-particle {
+  position: absolute;
+  top: -18px;
+  border-radius: 999px;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.mymate-season-particle.winter {
+  background: rgba(226, 232, 240, 0.72);
+  animation: mymate-snow-fall linear infinite;
+}
+
+:root[data-theme='light'] .mymate-season-particle.winter {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+.mymate-season-particle.rainy {
+  border-radius: 2px;
+  background: rgba(186, 230, 253, 0.42);
+  animation: mymate-rain-fall linear infinite;
+}
+
+.mymate-season-particle.spring {
+  background: rgba(167, 243, 208, 0.45);
+  animation: mymate-spring-drift linear infinite;
+}
+
+@keyframes mymate-snow-fall {
+  0% {
+    transform: translate3d(0, -24px, 0);
+  }
+  100% {
+    transform: translate3d(var(--season-drift, 12px), calc(100vh + 24px), 0);
+  }
+}
+
+@keyframes mymate-rain-fall {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(8deg);
+  }
+  100% {
+    transform: translate3d(-18px, calc(100vh + 24px), 0) rotate(8deg);
+  }
+}
+
+@keyframes mymate-spring-drift {
+  0% {
+    transform: translate3d(0, -20px, 0);
+  }
+  100% {
+    transform: translate3d(var(--season-drift, 24px), calc(100vh + 20px), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mymate-season-particle {
+    display: none !important;
+    animation: none !important;
+  }
+}

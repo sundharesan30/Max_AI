@@ -1,0 +1,3 @@
+.assistant-decrypted-text { white-space: pre-wrap; }
+.assistant-decrypted-character { color: var(--primary); opacity: .78; text-shadow: 0 0 8px color-mix(in srgb, var(--primary), transparent 58%); }
+@media (prefers-reduced-motion: reduce) { .assistant-decrypted-character { color: inherit; opacity: 1; text-shadow: none; } }

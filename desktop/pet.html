@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>MAX Pet</title>
+  </head>
+  <body>
+    <main class="pet-stage">
+      <div class="pet-widget">
+      <div class="pet-drag-handle" title="Drag MAX anywhere" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button id="pet-close" class="pet-close" type="button" aria-label="Hide desktop pet" title="Hide pet">×</button>
+      <button id="pet-button" class="pet-button" type="button" aria-label="Open MAX. Drag to move the pet.">
+        <span class="pet-speech">Click to open · drag to move</span>
+        <span class="pet-shadow-3d" aria-hidden="true"></span>
+        <span id="pet-sprite" class="pet-sprite" aria-hidden="true"></span>
+        <span class="pet-label">Kavi</span>
+      </button>
+      <button id="pet-mic" class="pet-mic" type="button" aria-label="Talk to MAX" title="Talk to MAX">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" />
+          <path d="M18 11a6 6 0 0 1-12 0M12 17v4M9 21h6" />
+        </svg>
+      </button>
+      </div>
+    </main>
+    <script type="module" src="/src/pet/pet.js"></script>
+  </body>
+</html>
